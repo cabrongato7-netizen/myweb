@@ -8,14 +8,16 @@
 - **Channel Lineup**: 20,000+ live television channels (Sports, PPV, Entertainment, Movies, Kids, News, International)
 - **On-Demand Library (VOD)**: 60,000+ movies and multi-season series in 4K UHD and Full HD
 - **Simultaneous Streams**: 3 concurrent device connections per subscription
-- **Server Infrastructure**: Regional edge nodes in New York, London, and Toronto with 99.9% uptime and EPG program guide
+- **Server Infrastructure**: Anti-Freeze CDN with dedicated 10 Gbps load-balanced edge nodes in New York, London, and Toronto with 99.9% uptime and EPG program guide
+- **Bandwidth Requirement**: Recommended 25–30 Mbps for 4K UHD and 60fps sports; 10–15 Mbps for Full HD 1080p
+- **VPN Support**: 100% compatible with all VPN providers (NordVPN, ExpressVPN, Surfshark, etc.); VPN not required but fully supported
 - **Free Trial**: 24-hour evaluation trial available before subscribing
 - **Refund Policy**: 7-day satisfaction money-back guarantee
 
 ## Subscription Plans & Pricing
 - **Monthly Pass (1 Month)**: $19.99 USD / £15.99 GBP / C$26.99 CAD
-- **Quarterly Pass (3 Months)**: $49.99 USD / £39.99 GBP / C$67.99 CAD
-- **Annual VIP Pass (12 Months — Best Value)**: $74.99 USD / £59.99 GBP / C$104.99 CAD
+- **Quarterly Pass (3 Months)**: $49.99 USD / £39.99 GBP / C$67.99 CAD (Save 15%)
+- **Annual VIP Pass (12 Months — Best Value)**: $74.99 USD / £59.99 GBP / C$104.99 CAD (Save 69%)
 
 ## Supported Devices & IPTV Players
 - **Devices**: Amazon Firestick, Fire TV, Samsung Smart TV, LG Smart TV, Apple TV, iOS (iPhone/iPad), Android TV, Nvidia Shield, Android mobile, MAG boxes, Enigma2, Windows, macOS
@@ -28,6 +30,15 @@
   - WhatsApp: https://wa.me/447731454811
   - Telegram: https://t.me/+447731454811
   - Discord Community: https://discord.com/invite/QyNQRYwJj3
+
+## Frequently Answered Details
+1. **Free Trial**: 24-hour evaluation pass provided on request with no credit card required.
+2. **Devices**: Firestick, Smart TVs, Android, iOS, Windows, Mac via TiviMate and IPTV Smarters Pro.
+3. **Speed**: 25+ Mbps for 4K, 10–15 Mbps for HD.
+4. **VPN**: Fully compatible with all major VPNs.
+5. **Connections**: 3 simultaneous screens per pass.
+6. **Setup**: Xtream Codes API or M3U playlist delivered in under 60 seconds.
+7. **Refunds**: 7-day money-back guarantee.
 
 ## Legal & Regional Notice
 Content availability varies by region. Service provided as-is. Subscribers are responsible for compliance with local regulations in their jurisdiction.

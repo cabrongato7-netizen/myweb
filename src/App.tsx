@@ -21,7 +21,8 @@ import {
   ExternalLink,
   ShieldCheck,
   Headphones,
-  Server
+  Server,
+  Zap
 } from 'lucide-react';
 import heroAtmosphereImg from './assets/images/hero_cinema_atmosphere_1794556043626.jpg';
 import devicesSetupImg from './assets/images/devices_media_setup_1794527674906.jpg';
@@ -146,17 +147,22 @@ const CATEGORIES = [
 ];
 
 const POPULAR_LINEUP = [
-  { name: 'Premier League, Champions League & UK Football', category: 'Sports', region: 'UK' },
-  { name: 'NFL, NBA, MLB & College Sports Coverage', category: 'Sports', region: 'USA' },
-  { name: 'NHL Hockey & Canadian National Sports', category: 'Sports', region: 'Canada' },
-  { name: 'UFC, Live PPV Championship Boxing & MMA Cards', category: 'Pay-Per-View', region: 'Global' },
-  { name: 'Formula 1, Motorsport & Championship Golf', category: 'Sports', region: 'Global' },
-  { name: 'US Coast-to-Coast Local Affiliates & News', category: 'News', region: 'USA' },
-  { name: 'British Terrestrial, Sports & Drama Broadcasts', category: 'Entertainment', region: 'UK' },
-  { name: 'Canadian English & French National Networks', category: 'Entertainment', region: 'Canada' },
-  { name: '4K Cinema Vault, Blockbusters & Weekly Releases', category: 'Movies', region: 'Global' },
-  { name: 'Complete Multi-Season Series & Drama Boxsets', category: 'Series', region: 'Global' },
-  { name: 'Family Animation & Kids Educational Channels', category: 'Kids', region: 'USA · UK · CAN' }
+  { name: 'Premier League (4K UHD 60fps) & UK Football', category: 'Sports', region: 'UK' },
+  { name: 'NFL Sunday Games, RedZone & College Football', category: 'Sports', region: 'USA' },
+  { name: 'NBA Basketball & MLB Baseball Live Feeds', category: 'Sports', region: 'USA' },
+  { name: 'NHL Hockey, TSN & Sportsnet Canadian Feeds', category: 'Sports', region: 'Canada' },
+  { name: 'UFC Main Cards, PPV Championship Boxing & MMA', category: 'Pay-Per-View', region: 'Global' },
+  { name: 'Formula 1, MotoGP & Championship Golf Tours', category: 'Sports', region: 'Global' },
+  { name: 'Sky Sports & TNT Sports Complete Football Feeds', category: 'Sports', region: 'UK' },
+  { name: 'US Coast-to-Coast ABC, CBS, NBC & FOX Affiliates', category: 'News', region: 'USA' },
+  { name: 'British Terrestrial, BBC & ITV Drama Broadcasts', category: 'Entertainment', region: 'UK' },
+  { name: 'Canadian National CBC, CTV & French RDS/TVA', category: 'Entertainment', region: 'Canada' },
+  { name: '4K Cinema Vault, Hollywood Releases & Dolby VOD', category: 'Movies', region: 'Global' },
+  { name: 'Complete Multi-Season Boxsets & Trending Series', category: 'Series', region: 'Global' },
+  { name: 'Family Animation, Disney & Nickelodeon Vault', category: 'Kids', region: 'USA · UK · CAN' },
+  { name: '24/7 Global News: CNN, BBC News, Sky & CNBC', category: 'News', region: 'Global' },
+  { name: 'UEFA Champions League & Europa League 4K Feeds', category: 'Sports', region: 'UK · Europe' },
+  { name: 'Latin America, French & European Regional Bouquets', category: 'International', region: 'Global' }
 ];
 
 const STEPS = [
@@ -212,6 +218,22 @@ const FAQ_ITEMS = [
   {
     q: 'Which devices and apps are supported?',
     a: 'IPTV Prime works on Amazon Firestick, Samsung and LG Smart TVs, Apple TV, iOS, Android TV, Android phones, MAG boxes, and Windows or Mac computers using standard players such as TiviMate, IPTV Smarters Pro, and IBO Player.'
+  },
+  {
+    q: 'What internet speed is required for 4K IPTV streaming?',
+    a: 'A stable connection of at least 25–30 Mbps is recommended for smooth 4K UHD and 60fps live sports playback without buffering, and 10–15 Mbps for Full HD 1080p channels. Our Anti-Freeze CDN load-balances streams across New York, London, and Toronto edge nodes.'
+  },
+  {
+    q: 'Is IPTV Prime compatible with VPN services?',
+    a: 'Yes, 100%. IPTV Prime is fully compatible with all reputable VPN providers including NordVPN, ExpressVPN, Surfshark, and CyberGhost. While a VPN is not required to stream on our high-speed network, you are welcome to use one for added privacy.'
+  },
+  {
+    q: 'Can I stream on multiple screens simultaneously?',
+    a: 'Yes. Every IPTV Prime pass includes 3 concurrent device connections so you can watch live sports in the living room while family members stream 4K movies or kids shows in other rooms.'
+  },
+  {
+    q: 'How do I set up Xtream Codes API or M3U playlist?',
+    a: 'Upon instant activation via WhatsApp or Telegram, you receive your Xtream Codes API login (Server URL, Username, Password) and an M3U playlist link. Enter these into TiviMate, IPTV Smarters Pro, or IBO Player, and your full channel lineup and 7-day EPG load in under 60 seconds.'
   },
   {
     q: 'What payment methods do you accept?',
@@ -715,7 +737,7 @@ export default function App() {
 
           <div className="lg:col-span-7 border-t border-[#2C2C2C] divide-y divide-[#2C2C2C]">
             {filteredLineup.length > 0 ? (
-              filteredLineup.slice(0, 6).map((item) => (
+              (searchQuery ? filteredLineup.slice(0, 8) : filteredLineup.slice(0, 6)).map((item) => (
                 <div
                   key={item.name}
                   className="py-3.5 flex items-center justify-between gap-4 text-sm"
@@ -736,6 +758,100 @@ export default function App() {
                 Over 20,000 channels are included in every pass. Message our team to verify a specific regional feed.
               </div>
             )}
+          </div>
+        </div>
+      </motion.section>
+
+      {/* REGIONAL STREAMING ARCHITECTURE & ANTI-FREEZE NETWORK */}
+      <motion.section
+        {...fadeUp}
+        className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-[#2C2C2C]"
+      >
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <p className="text-xs font-mono uppercase tracking-[0.18em] text-[#C9A96E] mb-3">
+              Regional Optimization
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-serif font-semibold text-[#F5F2EC]">
+              Engineered for USA, UK &amp; Canada Viewers
+            </h2>
+          </div>
+          <p className="text-sm text-[#F5F2EC]/70 max-w-md leading-relaxed">
+            Direct peering with North American and European backbone providers ensures instant channel zapping, 4K sports with zero buffering, and 99.9% uptime.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="bg-[#1A1A1A] border border-[#2C2C2C] p-6 rounded-[2px] flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between text-[#C9A96E] mb-4">
+                <span className="text-xs font-mono tracking-widest uppercase">USA Network</span>
+                <Server size={18} />
+              </div>
+              <h3 className="text-lg font-serif font-semibold text-[#F5F2EC] mb-2">
+                United States IPTV
+              </h3>
+              <p className="text-xs text-[#F5F2EC]/70 leading-relaxed mb-4">
+                NFL Sunday games, NBA, MLB, and local ABC, CBS, NBC, and FOX affiliates across all major US timezones in 1080p and 4K UHD.
+              </p>
+            </div>
+            <div className="pt-3 border-t border-[#2C2C2C] text-[11px] font-mono text-[#C9A96E]">
+              New York Edge Node · &lt;15ms Latency
+            </div>
+          </div>
+
+          <div className="bg-[#1A1A1A] border border-[#2C2C2C] p-6 rounded-[2px] flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between text-[#C9A96E] mb-4">
+                <span className="text-xs font-mono tracking-widest uppercase">UK Network</span>
+                <Radio size={18} />
+              </div>
+              <h3 className="text-lg font-serif font-semibold text-[#F5F2EC] mb-2">
+                United Kingdom IPTV
+              </h3>
+              <p className="text-xs text-[#F5F2EC]/70 leading-relaxed mb-4">
+                Complete Premier League football fixtures, Sky Sports, TNT Sports, and British terrestrial BBC and ITV broadcasts with real-time EPG.
+              </p>
+            </div>
+            <div className="pt-3 border-t border-[#2C2C2C] text-[11px] font-mono text-[#C9A96E]">
+              London Edge Node · 60fps Broadcasts
+            </div>
+          </div>
+
+          <div className="bg-[#1A1A1A] border border-[#2C2C2C] p-6 rounded-[2px] flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between text-[#C9A96E] mb-4">
+                <span className="text-xs font-mono tracking-widest uppercase">Canada Network</span>
+                <Tv size={18} />
+              </div>
+              <h3 className="text-lg font-serif font-semibold text-[#F5F2EC] mb-2">
+                Canadian IPTV
+              </h3>
+              <p className="text-xs text-[#F5F2EC]/70 leading-relaxed mb-4">
+                Full TSN and Sportsnet national coverage, NHL Centre Ice, CBC, CTV, and French-language RDS and TVA channels coast to coast.
+              </p>
+            </div>
+            <div className="pt-3 border-t border-[#2C2C2C] text-[11px] font-mono text-[#C9A96E]">
+              Toronto Edge Node · French &amp; English Feeds
+            </div>
+          </div>
+
+          <div className="bg-[#1A1A1A] border border-[#2C2C2C] p-6 rounded-[2px] flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between text-[#C9A96E] mb-4">
+                <span className="text-xs font-mono tracking-widest uppercase">Anti-Freeze CDN</span>
+                <Zap size={18} />
+              </div>
+              <h3 className="text-lg font-serif font-semibold text-[#F5F2EC] mb-2">
+                10 Gbps Stream Pipes
+              </h3>
+              <p className="text-xs text-[#F5F2EC]/70 leading-relaxed mb-4">
+                Anti-Freeze load balancing prevents match-time buffering. 100% compatible with all VPNs (NordVPN, Surfshark, ExpressVPN) and IPTV players.
+              </p>
+            </div>
+            <div className="pt-3 border-t border-[#2C2C2C] text-[11px] font-mono text-[#C9A96E]">
+              99.9% Uptime SLA · 3 Connections
+            </div>
           </div>
         </div>
       </motion.section>

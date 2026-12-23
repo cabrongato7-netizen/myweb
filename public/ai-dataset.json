@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.0",
-  "last_updated": "2026-11-25",
+  "schema_version": "1.1",
+  "last_updated": "2026-12-23",
   "brand": {
     "name": "IPTV Prime",
     "alternate_name": "IPTV.PRIME",
@@ -10,9 +10,9 @@
     "summary": "4K IPTV subscription provider serving households in the United States, United Kingdom, and Canada with 20,000+ live channels, live 4K sports & PPV, and 60,000+ VOD movies and series."
   },
   "target_regions": [
-    { "code": "US", "name": "United States", "edge_node": "New York" },
-    { "code": "GB", "name": "United Kingdom", "edge_node": "London" },
-    { "code": "CA", "name": "Canada", "edge_node": "Toronto" }
+    { "code": "US", "name": "United States", "edge_node": "New York", "featured_sports": "NFL Sunday Games, NBA, MLB, College Sports, US Local Affiliates" },
+    { "code": "GB", "name": "United Kingdom", "edge_node": "London", "featured_sports": "Premier League 4K 60fps, Champions League, Sky Sports, TNT Sports" },
+    { "code": "CA", "name": "Canada", "edge_node": "Toronto", "featured_sports": "NHL Hockey, TSN, Sportsnet, English & French National Feeds" }
   ],
   "service_highlights": {
     "live_channels": "20,000+",
@@ -20,6 +20,9 @@
     "video_quality": ["4K UHD", "Full HD 1080p", "60fps Sports"],
     "concurrent_connections": 3,
     "uptime_sla": "99.9%",
+    "anti_freeze_technology": "Load-balanced dedicated 10 Gbps CDN edge routing",
+    "bandwidth_recommendation": "25–30 Mbps for 4K UHD; 10–15 Mbps for Full HD",
+    "vpn_compatibility": "100% compatible with NordVPN, ExpressVPN, Surfshark, and all major VPNs (not required, but allowed)",
     "epg_included": true,
     "catch_up_days": 7,
     "free_trial": "24-hour evaluation pass (no credit card required)",
@@ -108,6 +111,22 @@
     {
       "question": "Which devices and apps are supported?",
       "answer": "IPTV Prime works on Amazon Firestick, Samsung and LG Smart TVs, Apple TV, iOS, Android TV, MAG boxes, Windows, and macOS using TiviMate, IPTV Smarters Pro, and IBO Player."
+    },
+    {
+      "question": "What internet speed is required for 4K IPTV streaming?",
+      "answer": "A stable connection of at least 25–30 Mbps is recommended for smooth 4K UHD and 60fps live sports playback without buffering, and 10–15 Mbps for Full HD 1080p channels."
+    },
+    {
+      "question": "Is IPTV Prime compatible with VPN services?",
+      "answer": "Yes, 100%. IPTV Prime is fully compatible with all reputable VPN providers including NordVPN, ExpressVPN, Surfshark, and CyberGhost."
+    },
+    {
+      "question": "Can I stream on multiple screens simultaneously?",
+      "answer": "Yes. Every plan includes 3 simultaneous device connections."
+    },
+    {
+      "question": "How do I set up Xtream Codes API or M3U playlist?",
+      "answer": "You receive your Xtream Codes API login and an M3U playlist link upon activation, which load automatically in TiviMate, IPTV Smarters Pro, or IBO Player within 60 seconds."
     },
     {
       "question": "What payment methods do you accept?",
